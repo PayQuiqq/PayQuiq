@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { Button } from "./Button";
 
 const navLinks = [
@@ -54,9 +53,11 @@ export function Navbar() {
           >
             Sign In
           </Button>
-          <Button className="bg-[#ff00b8] px-5 py-2 text-sm font-semibold text-white shadow-md shadow-[#ff00b8]/40 hover:bg-[#e000a4]">
-            Merchant Portal
-          </Button>
+          <Link href="/merchant">
+            <Button className="bg-[#ff00b8] px-5 py-2 text-sm font-semibold text-white shadow-md shadow-[#ff00b8]/40 hover:bg-[#e000a4]">
+              Merchant Portal
+            </Button>
+          </Link>
         </div>
       </div>
     </header>
