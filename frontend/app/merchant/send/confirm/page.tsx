@@ -1,20 +1,21 @@
 "use client";
-import { useRouter, useSearchParams } from "next/navigation";
+import React, { useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 export default function SendConfirmPage() {
   const params = useSearchParams();
-  const router = useRouter();
   const recipient = params.get("recipient") || "merchant@store.com";
   const amount = params.get("amount") || "50.00";
   const currency = params.get("currency") || "usdc";
+  const [isProcessing, setIsProcessing] = useState(false);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    router.push("/merchant/send/processing");
+    setIsProcessing(true);
   }
 
   return (
-    <div className="mx-auto max-w-6xl py-8">
+    <div className="relative mx-auto max-w-6xl py-8">
       <h1 className="mb-1 text-3xl font-bold text-slate-900">Send Payment</h1>
       <p className="mb-6 text-base text-slate-600">
         Send crypto payments using QR codes or identifier
@@ -72,6 +73,38 @@ export default function SendConfirmPage() {
           </button>
         </form>
       </div>
+
+      {isProcessing && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-lg font-semibold text-slate-900">
+                Processing Request
+              </h2>
+              <button
+                type="button"
+                className="h-7 w-7 rounded-full border border-slate-200 text-xs text-slate-500 hover:bg-slate-50"
+                aria-label="Close"
+                onClick={() => setIsProcessing(false)}
+              >
+                ×
+              </button>
+            </div>
+            <p className="mb-8 text-sm text-slate-500">
+              Please wait while we process your transaction.
+            </p>
+            <div className="mb-6 flex flex-col items-center justify-center">
+              <div className="relative h-16 w-16">
+                <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-[#c800ff] border-l-[#c800ff] animate-spin" />
+                <div className="absolute inset-3 rounded-full bg-white" />
+              </div>
+              <p className="mt-4 text-xs text-slate-500">
+                Processing transaction...
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
