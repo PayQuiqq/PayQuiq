@@ -1,6 +1,7 @@
 import { StatCard } from "./components/StatCard";
 import { QuickActionCard } from "./components/QuickActionCard";
 import { TransactionList } from "./components/TransactionList";
+import { FiSend, FiDownload, FiActivity } from "react-icons/fi";
 
 export default function MerchantDashboardPage() {
   return (
@@ -43,9 +44,19 @@ export default function MerchantDashboardPage() {
           Quick Actions
         </h2>
         <div className="flex flex-col gap-3 md:flex-row">
-          <QuickActionCard label="Send Payment" active />
-          <QuickActionCard label="Receive Payment" />
-          <QuickActionCard label="View History" />
+          <QuickActionCard
+            label="Send Payment"
+            icon={<FiSend />}
+            active
+          />
+          <QuickActionCard
+            label="Receive Payment"
+            icon={<FiDownload />}
+          />
+          <QuickActionCard
+            label="View History"
+            icon={<FiActivity />}
+          />
         </div>
       </section>
 
