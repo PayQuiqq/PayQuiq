@@ -1,4 +1,4 @@
-import { FiArrowDownLeft, FiArrowUpRight } from "react-icons/fi";
+import { FiDownload, FiUpload } from "react-icons/fi";
 
 type TransactionStatus = "completed" | "pending";
 
@@ -72,11 +72,7 @@ export function TransactionList() {
                     : "bg-rose-100 text-rose-600"
                 }`}
               >
-                {tx.type === "received" ? (
-                  <FiArrowDownLeft />
-                ) : (
-                  <FiArrowUpRight />
-                )}
+                {tx.type === "received" ? <FiDownload /> : <FiUpload />}
               </div>
               <div className="text-sm">
                 <div className="mb-0.5 flex items-center gap-2">
