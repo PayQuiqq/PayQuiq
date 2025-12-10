@@ -1,18 +1,29 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+
+type ModalState = "idle" | "processing" | "success";
 
 export default function SendConfirmPage() {
   const params = useSearchParams();
   const recipient = params.get("recipient") || "merchant@store.com";
   const amount = params.get("amount") || "50.00";
   const currency = params.get("currency") || "usdc";
-  const [isProcessing, setIsProcessing] = useState(false);
+  const [modalState, setModalState] = useState<ModalState>("idle");
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setIsProcessing(true);
+    setModalState("processing");
   }
+
+  useEffect(() => {
+    if (modalState === "processing") {
+      const timer = setTimeout(() => {
+        setModalState("success");
+      }, 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [modalState]);
 
   return (
     <div className="relative mx-auto max-w-6xl py-8">
@@ -74,34 +85,89 @@ export default function SendConfirmPage() {
         </form>
       </div>
 
-      {isProcessing && (
+      {modalState !== "idle" && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
           <div className="w-full max-w-md rounded-2xl bg-white p-10 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-semibold text-slate-900">
-                Processing Request
+                {modalState === "processing" ? "Processing Request" : "Processing Successful!"}
               </h2>
               <button
                 type="button"
                 className="h-7 w-7 rounded-full border border-slate-200 text-xs text-slate-500 hover:bg-slate-50"
                 aria-label="Close"
-                onClick={() => setIsProcessing(false)}
+                onClick={() => setModalState("idle")}
               >
                 ×
               </button>
             </div>
-            <p className="mb-8 text-sm text-slate-500">
-              Please wait while we process your transaction.
-            </p>
-            <div className="mb-6 flex flex-col items-center justify-center">
-              <div className="relative h-16 w-16">
-                <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-[#c800ff] border-l-[#c800ff] animate-spin" />
-                <div className="absolute inset-3 rounded-full bg-white" />
-              </div>
-              <p className="mt-4 text-xs text-slate-500">
-                Processing transaction...
-              </p>
-            </div>
+
+            {modalState === "processing" && (
+              <>
+                <p className="mb-8 text-sm text-slate-500">
+                  Please wait while we process your transaction.
+                </p>
+                <div className="mb-6 flex flex-col items-center justify-center">
+                  <div className="relative h-16 w-16">
+                    <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-[#c800ff] border-l-[#c800ff] animate-spin" />
+                    <div className="absolute inset-3 rounded-full bg-white" />
+                  </div>
+                  <p className="mt-4 text-xs text-slate-500">
+                    Processing transaction...
+                  </p>
+                </div>
+              </>
+            )}
+
+            {modalState === "success" && (
+              <>
+                <p className="mb-6 text-sm text-slate-500">
+                  Your payment has been sent successfully.
+                </p>
+                <div className="mb-6 flex flex-col items-center">
+                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 text-emerald-500">
+                    <svg
+                      className="h-6 w-6"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <div className="text-3xl font-semibold text-slate-900 mb-1">{amount}</div>
+                  <div className="text-xs text-slate-500">
+                    Sent to {recipient}
+                  </div>
+                </div>
+
+                <div className="mb-6 rounded-xl bg-slate-50 px-4 py-3 text-xs text-slate-600">
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-2 mb-2">
+                    <span>Transaction ID</span>
+                    <span className="font-medium text-slate-800">0x742b...9f3e</span>
+                  </div>
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-2 mb-2">
+                    <span>Network Fee</span>
+                    <span className="font-medium text-slate-800">$0.00</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>Status</span>
+                    <span className="rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-semibold text-emerald-600">
+                      Completed
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  className="mt-2 w-full rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-slate-900"
+                  onClick={() => setModalState("idle")}
+                >
+                  Make Another Payment
+                </button>
+              </>
+            )}
           </div>
         </div>
       )}
