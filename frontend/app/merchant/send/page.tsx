@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import React, { useState } from "react";
 import { TabSwitch } from "../components/TabSwitch";
 import { SectionCard } from "../components/SectionCard";
 import { GradientButton } from "../components/GradientButton";
@@ -9,6 +9,14 @@ import { FiMaximize } from "react-icons/fi";
 export default function MerchantSendPage() {
   const [tab, setTab] = useState("qr");
   const [scanResult, setScanResult] = useState<string | null>(null);
+  const router = require('next/navigation').useRouter();
+
+  // When scanResult changes, redirect to confirm page
+  React.useEffect(() => {
+    if (scanResult) {
+      router.push(`/merchant/send/confirm?recipient=${encodeURIComponent(scanResult)}`);
+    }
+  }, [scanResult, router]);
 
   return (
     <div className="mx-auto max-w-6xl py-8">
@@ -30,6 +38,13 @@ export default function MerchantSendPage() {
 
       {tab === "qr" && (
         <SectionCard>
+          <button
+            type="button"
+            className="mb-4 hidden md:inline-flex rounded bg-slate-200 px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-300"
+            onClick={() => setScanResult("merchant@store.com")}
+          >
+            Test Scan (desktop)
+          </button>
           <h2 className="mb-1 text-lg font-semibold text-slate-900">Scan QR Code</h2>
           <p className="mb-6 text-sm text-slate-500">
             Scan a merchant&apos;s QR code to initiate payment
@@ -49,36 +64,6 @@ export default function MerchantSendPage() {
                 }}
               />
             </div>
-            {scanResult && (
-              <>
-                <div className="mb-6 flex items-center rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-3 text-emerald-700">
-                  <svg className="mr-2 h-5 w-5 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                  QR Code Scanned Successfully
-                </div>
-                <form className="space-y-4">
-                  <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-700">Recipient</label>
-                    <input type="text" className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-base" value={scanResult} readOnly />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-700">Amount</label>
-                    <input type="number" className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-base" defaultValue="50.00" min="0" step="0.01" />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-sm font-medium text-slate-700">Currency</label>
-                    <select className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-base">
-                      <option value="usdc">USDC</option>
-                      <option value="usdt">USDT</option>
-                      <option value="lisk">LISK</option>
-                    </select>
-                  </div>
-                  <button type="submit" className="mt-4 w-full rounded-2xl bg-gradient-to-r from-[#c800ff] to-[#2d0036] px-6 py-3 text-lg font-semibold text-white shadow-lg transition-transform hover:scale-[1.02] flex items-center justify-center gap-2">
-                    Confirm Payment
-                    <svg className="ml-2 h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-                  </button>
-                </form>
-              </>
-            )}
           </div>
         </SectionCard>
       )}
