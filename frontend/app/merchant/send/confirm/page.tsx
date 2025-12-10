@@ -76,7 +76,7 @@ export default function SendConfirmPage() {
 
       {isProcessing && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
-          <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl bg-white p-10 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-semibold text-slate-900">
                 Processing Request
