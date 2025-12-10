@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { FiGrid, FiSend, FiDownload, FiList, FiSettings } from "react-icons/fi";
 
 const navItems = [
-  { label: "Dashboard", href: "/merchant" },
-  { label: "Send Payment", href: "/merchant/send" },
-  { label: "Receive", href: "/merchant/receive" },
-  { label: "Transactions", href: "/merchant/transactions" },
-  { label: "Settings", href: "/merchant/settings" },
+  { label: "Dashboard", href: "/merchant", icon: <FiGrid /> },
+  { label: "Send Payment", href: "/merchant/send", icon: <FiSend /> },
+  { label: "Receive", href: "/merchant/receive", icon: <FiDownload /> },
+  { label: "Transactions", href: "/merchant/transactions", icon: <FiList /> },
+  { label: "Settings", href: "/merchant/settings", icon: <FiSettings /> },
 ];
 
 export function MerchantSidebar() {
@@ -34,12 +35,21 @@ export function MerchantSidebar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center rounded-xl px-3 py-2.5 transition-colors ${
+              className={`flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${
                 active
                   ? "bg-[#f3e8ff] text-[#6e00ff]"
-                  : "hover:bg-slate-100"
+                  : "text-slate-600 hover:bg-slate-100"
               }`}
             >
+              <span
+                className={`flex h-8 w-8 items-center justify-center rounded-full text-base ${
+                  active
+                    ? "bg-white text-[#6e00ff]"
+                    : "bg-slate-100 text-slate-500"
+                }`}
+              >
+                {item.icon}
+              </span>
               <span>{item.label}</span>
             </Link>
           );
