@@ -3,9 +3,15 @@ import { useRouter, useSearchParams } from "next/navigation";
 
 export default function SendConfirmPage() {
   const params = useSearchParams();
+  const router = useRouter();
   const recipient = params.get("recipient") || "merchant@store.com";
   const amount = params.get("amount") || "50.00";
   const currency = params.get("currency") || "usdc";
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    router.push("/merchant/send/processing");
+  }
 
   return (
     <div className="mx-auto max-w-6xl py-8">
@@ -18,7 +24,7 @@ export default function SendConfirmPage() {
           <svg className="mr-2 h-5 w-5 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
           QR Code Scanned Successfully
         </div>
-        <form className="space-y-4">
+        <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
             <label className="mb-1 block text-sm font-medium text-slate-700">Recipient</label>
             <input
