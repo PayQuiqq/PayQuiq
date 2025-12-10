@@ -15,7 +15,7 @@ export default function MerchantLayout({
   return (
     <div className="flex min-h-[calc(100vh-64px)] bg-[#f5f7fb]">
       <MerchantSidebar />
-      <main className="flex-1 overflow-y-auto px-6 py-6 md:px-10 md:py-8">
+      <main className="flex-1 overflow-y-auto px-4 py-6 md:px-6 md:py-8">
         {children}
       </main>
     </div>
