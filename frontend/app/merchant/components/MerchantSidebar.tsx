@@ -15,7 +15,7 @@ export function MerchantSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden w-64 flex-shrink-0 border-r border-slate-200 bg-white/80 px-4 py-6 shadow-sm md:flex md:flex-col">
+    <aside className="hidden w-72 flex-shrink-0 border-r border-slate-200 bg-white/80 px-5 py-6 shadow-sm md:flex md:flex-col">
       <div className="mb-6 rounded-2xl bg-slate-900 p-4 text-white">
         <div className="mb-3 text-sm font-medium">Connect Wallet</div>
         <div className="mb-2 truncate text-xs text-slate-300">
