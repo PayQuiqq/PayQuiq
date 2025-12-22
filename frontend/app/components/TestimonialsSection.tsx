@@ -98,7 +98,7 @@ export function TestimonialsSection() {
           <button
             type="button"
             onClick={handleNext}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#a200ff] text-white shadow-md hover:bg-[#8900d6]"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#6ee7b7] text-white shadow-md hover:bg-[#34d399]"
             aria-label="Next testimonials"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10">
