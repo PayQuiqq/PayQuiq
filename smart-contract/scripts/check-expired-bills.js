@@ -59,9 +59,9 @@ async function main() {
       console.log(`  ${i + 1}. Bill ID: ${userBills[i]}`);
       console.log(`Token: ${bill.token}`);
       console.log(`Amount: ${ethers.formatUnits(bill.amount, 18)}`);
-      console.log(`     Paid: ${bill.paid}`);
-      console.log(`     Canceled: ${bill.canceled}`);
-      console.log(`     Created: ${new Date(Number(bill.createdAt) * 1000).toISOString()}`);
+      console.log(`Paid: ${bill.paid}`);
+      console.log(`Canceled: ${bill.canceled}`);
+      console.log(`Created: ${new Date(Number(bill.createdAt) * 1000).toISOString()}`);
       console.log(`     Expired: ${isExpired ? ' YES' : ' NO'}`);
       console.log('');
     }
