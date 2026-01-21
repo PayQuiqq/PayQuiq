@@ -62,7 +62,7 @@ async function main() {
       console.log(`Paid: ${bill.paid}`);
       console.log(`Canceled: ${bill.canceled}`);
       console.log(`Created: ${new Date(Number(bill.createdAt) * 1000).toISOString()}`);
-      console.log(`     Expired: ${isExpired ? ' YES' : ' NO'}`);
+      console.log(`Expired: ${isExpired ? ' YES' : ' NO'}`);
       console.log('');
     }
 
