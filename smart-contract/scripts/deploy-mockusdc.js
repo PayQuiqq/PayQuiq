@@ -21,8 +21,8 @@ async function main() {
   console.log(" MockUSDC deployed at:", address);
 
   console.log("Symbol:", await token.symbol());
-  console.log(" Decimals:", await token.decimals());
-  console.log(" Deployer token balance:", (await token.balanceOf(deployerAddress)).toString());
+  console.log("Decimals:", await token.decimals());
+  console.log("Deployer token balance:", (await token.balanceOf(deployerAddress)).toString());
 
   console.log(" Explorer:", getExplorerUrl(network.chainId, address));
 }
