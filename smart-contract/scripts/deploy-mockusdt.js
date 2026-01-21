@@ -1,13 +1,13 @@
 const { ethers } = require("hardhat");
 
 async function main() {
-  console.log(" Deploying MockUSDT (ERC20Permit)...");
+  console.log("Deploying MockUSDT (ERC20Permit)...");
 
   const [deployer] = await ethers.getSigners();
   const deployerAddress = await deployer.getAddress();
   const balance = await ethers.provider.getBalance(deployerAddress);
 
-  console.log(" Deployer:", deployerAddress);
+  console.log("Deployer:", deployerAddress);
   console.log(" Balance:", ethers.formatEther(balance), "ETH");
 
   const network = await ethers.provider.getNetwork();
