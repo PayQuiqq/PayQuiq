@@ -57,7 +57,7 @@ async function main() {
                        (Number(bill.createdAt) + BILL_EXPIRY_SECONDS <= currentTime);
       
       console.log(`  ${i + 1}. Bill ID: ${userBills[i]}`);
-      console.log(`     Token: ${bill.token}`);
+      console.log(`Token: ${bill.token}`);
       console.log(`     Amount: ${ethers.formatUnits(bill.amount, 18)}`);
       console.log(`     Paid: ${bill.paid}`);
       console.log(`     Canceled: ${bill.canceled}`);
