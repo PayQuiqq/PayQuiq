@@ -8,10 +8,10 @@ async function main() {
   const balance = await ethers.provider.getBalance(deployerAddress);
 
   console.log("Deployer:", deployerAddress);
-  console.log(" Balance:", ethers.formatEther(balance), "ETH");
+  console.log("Balance:", ethers.formatEther(balance), "ETH");
 
   const network = await ethers.provider.getNetwork();
-  console.log(" Network:", network.name, "(" + network.chainId + ")");
+  console.log("Network:", network.name, "(" + network.chainId + ")");
 
   const Token = await ethers.getContractFactory("MockUSDT");
   const token = await Token.deploy();
